@@ -29,21 +29,22 @@
             </a>
         </div>
     </div>
-    <div id="landerBg">
+    <div id="landerBg" style="max-height: 85vh; z-index: -1;">
         <video id="showcaseVid" 
         style="width: 100%; filter: blur(2px);" 
         src="{{ url_for('static', path='/media/135160-761273559_medium.mp4') }}"
         autoplay
         muted
         loop
+        disablePictureInPicture
         ></video>
     </div>
 </div>
 
 <div id="featuredPosts" style="overflow-x: hidden;">
-    <div id="carouselMultiple" class="carousel slide" data-bs-ends="stop" style="--bs-carousel-items: 3; --bs-carousel-items-gap: 1rem;">
+    <div id="carouselMultiple" class="carousel slide bg-1" data-bs-ends="stop" style="--bs-carousel-items: 3; --bs-carousel-items-gap: 1rem;">
     <div class="d-flex justify-content-between align-items-center">
-        <h2 class="mb-0" style="margin: 0.5vw;">Featured Posts</h2>
+        <h2 class="mb-0" style="margin: 1vw;">Featured Posts</h2>
         <div>
         <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
             <span class="carousel-icon-prev" aria-hidden="true"></span>
@@ -69,6 +70,7 @@
         {% endfor %}
         
     </div>
+    <br />
     </div>
 </div>
 
@@ -109,5 +111,55 @@
     </div>
     </div>
 </div>
+
+<br />
+
+<div id="about">
+    <div class="container bg-2" style="width: 40%;padding: 2vw; border-radius: 15px; margin: 3vh auto;">
+        <h3 style="font-size: 2vw; text-align: center;">Hello from <span style="color: red;" class="train-one-regular">ToKa</span></h3>
+        <p style="font-size: 1vw;">
+            Welcome to Fitness.<br />
+            Here at ToKa we take pride in our customer satisfaction,<br />
+            to show this we had members of our ToKa family tell us what they love about ToKa.
+        </p>
+    </div>
+    <div id="reveiws" style="width: 50%; margin: 0 auto;">
+        <div class="card card-row" style="width: 100%;">
+            <img src="{{ url_for('static', path='media/u_4bga4jlsw8-man-7450033_1920.jpg') }}" class="card-img-start" alt="..." style="height: 25vh;">
+            <div class="card-body">
+                <h4 class="card-title">John Doe</h4>
+                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                <p class="card-text"><small class="fg-2">2 Year member with ToKa</small></p>
+            </div>
+        </div>
+        <br />
+        <div class="card card-row" style="width: 100%;">
+            <div class="card-body">
+                <h4 class="card-title">Jane Doe</h4>
+                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                <p class="card-text"><small class="fg-2">4 Month member with ToKa</small></p>
+            </div>
+            <img src="{{ url_for('static', path='media/tanjashaw-woman-1730325_1920.jpg') }}" class="card-img-end" alt="..." style="height: 25vh;">
+        </div>
+    </div>
+</div>
+
+<br />
+
+<div id="callToAction">
+    <div class="container bg-1" style="width: 60%; padding: 2vw; border-radius: 15px;">
+        <h4 class="sriracha-regular" style="font-size: 3vw;">What have you got to lose?</h4>
+        <p style="font-size: 2vw;">
+            Sign up on a free membership today and unlock countless posts, features and guides. Become part of a caring comunity and rocket your health into the atmosphere!
+        </p>
+        <br />
+        <div style="margin: 1vh auto; text-align: center;">
+            <a href="/signup"><button class="theme-primary btn-solid" style="font-size: 2vw; width: 15vw;">Sign Up</button></a><br />
+            <a href="/pricing" style="font-size: 1.5vw; text-decoration: none;">Pricing</a>
+        </div>
+    </div>
+</div>
+
+<br />
 
 {% endblock %}

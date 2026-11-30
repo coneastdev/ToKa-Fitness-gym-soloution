@@ -249,3 +249,6 @@ async def signup_post(request: Request, name: Annotated[str, Form()], email: Ann
     else:
         return templates.TemplateResponse(request=request, name="signup.html")
 
+@app.get("/pricing", response_class=HTMLResponse)
+async def pricing(request: Request):
+    return templates.TemplateResponse(request=request, name="pricing.html")
