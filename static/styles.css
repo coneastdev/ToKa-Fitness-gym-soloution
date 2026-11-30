@@ -1,0 +1,35 @@
+.loginDiv {
+    width: 30%;
+    padding: 3vw;
+}
+
+@media (max-width: 600px) {
+    .loginDiv {
+        width: 95%;
+        padding: 5vw;
+    }
+}
+
+.sriracha-regular {
+  font-family: "Sriracha", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.train-one-regular {
+  font-family: "Train One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+
+button.social {
+    width: 64px;
+    height: 64px;
+    margin: 0.5vw;
+}
+
+button.social i {
+    font-size: 2vw;
+}
