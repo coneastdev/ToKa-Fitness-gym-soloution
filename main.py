@@ -35,6 +35,81 @@ SQLModel.metadata.create_all(engine)
 password_hash = PasswordHash.recommended()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 
+posts = {
+    "one": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "two": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "three": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "four": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "five": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "six": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "seven": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "eight": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "nine": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "ten": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "eleven": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    },
+    "twelve": {
+        "title": "Post Title",
+        "description": "Post Description, some example text to build on the cards title and make the bulk of the card.",
+        "img": "/media/stevepb-physiotherapy-595529_1920.jpg",
+        "link": "#"
+    }
+}
+
 # Database indexing
 def look_for_user(email: str, password: str) -> str:
     with Session(engine) as session:
@@ -104,7 +179,7 @@ templates = Jinja2Templates(directory="templates")
 
 @app.get("/", response_class=HTMLResponse)
 async def main(request: Request):
-    return templates.TemplateResponse(request=request, name="index.html")
+    return templates.TemplateResponse(request=request, name="index.html", context={"posts": posts})
 
 # @app.post("/token")
 # async def login_for_access_token(

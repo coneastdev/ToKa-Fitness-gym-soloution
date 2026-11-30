@@ -40,10 +40,10 @@
     </div>
 </div>
 
-<div id="featuredPosts">
+<div id="featuredPosts" style="overflow-x: hidden;">
     <div id="carouselMultiple" class="carousel slide" data-bs-ends="stop" style="--bs-carousel-items: 3; --bs-carousel-items-gap: 1rem;">
     <div class="d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">Featured Posts</h5>
+        <h2 class="mb-0" style="margin: 0.5vw;">Featured Posts</h2>
         <div>
         <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselMultiple" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
             <span class="carousel-icon-prev" aria-hidden="true"></span>
@@ -55,69 +55,57 @@
         </button>
         </div>
     </div>
-    <div class="carousel-inner">
-        <a href="#" class="carousel-item">
-            <section class="card" style="max-width: 25vw">
-            <img src="{{ url_for('static', path='/media/stevepb-physiotherapy-595529_1920.jpg') }}" class="card-img-top" alt="...">
+    <div class="carousel-inner" style="margin: 0.5vw;">
+        {% for index, post in posts.items() %}
+        <a href="{{ post.link }}" class="carousel-item" style="text-decoration: none; max-width: 15vw; margin: 0.1vw;">
+            <section class="card">
+            <img src="{{ url_for('static', path=post.img) }}" class="card-img-top" alt="...">
             <div class="card-body">
-                <h4 class="card-title">Post Title</h4>
-                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+                <h4 class="card-title">{{ post.title }}</h4>
+                <p class="card-text">{{ post.description }}</p>
             </div>
             </section>
         </a>
-        <a href="#" class="carousel-item">
-            <section class="card" style="max-width: 320px">
-            <img src="{{ url_for('static', path='/media/pexels-weight-lifting-1284616_1920.jpg') }}" class="card-img-top" alt="...">
-            <div class="card-body">
-                <h4 class="card-title">Post Title</h4>
-                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-            </div>
-            </section>
-        </a>
-        <a href="#" class="carousel-item">
-            <section class="card" style="max-width: 320px">
-            <img src="{{ url_for('static', path='/media/stevepb-physiotherapy-595529_1920.jpg') }}" class="card-img-top" alt="...">
-            <div class="card-body">
-                <h4 class="card-title">Post Title</h4>
-                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-            </div>
-            </section>
-        </a>
-        <a href="#" class="carousel-item">
-            <section class="card" style="max-width: 320px">
-            <img src="{{ url_for('static', path='/media/pexels-weight-lifting-1284616_1920.jpg') }}" class="card-img-top" alt="...">
-            <div class="card-body">
-                <h4 class="card-title">Post Title</h4>
-                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-            </div>
-            </section>
-        </a>
-        <a href="#" class="carousel-item">
-            <section class="card" style="max-width: 320px">
-            <img src="{{ url_for('static', path='/media/stevepb-physiotherapy-595529_1920.jpg') }}" class="card-img-top" alt="...">
-            <div class="card-body">
-                <h4 class="card-title">Post Title</h4>
-                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-            </div>
-            </section>
-        </a>
-        <a href="#" class="carousel-item">
-            <section class="card" style="max-width: 320px">
-            <img src="{{ url_for('static', path='/media/pexels-weight-lifting-1284616_1920.jpg') }}" class="card-img-top" alt="...">
-            <div class="card-body">
-                <h4 class="card-title">Post Title</h4>
-                <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
-            </div>
-            </section>
-        </a>
+        {% endfor %}
+        
+    </div>
+    </div>
+</div>
 
-        <!-- <div class="carousel-item active"><img src="{{ url_for('static', path='/media/stevepb-physiotherapy-595529_1920.jpg') }}" class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="{{ url_for('static', path='/media/pexels-weight-lifting-1284616_1920.jpg') }}" class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="{{ url_for('static', path='/media/stevepb-physiotherapy-595529_1920.jpg') }}" class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="{{ url_for('static', path='/media/pexels-weight-lifting-1284616_1920.jpg') }}" class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="{{ url_for('static', path='/media/stevepb-physiotherapy-595529_1920.jpg') }}" class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="{{ url_for('static', path='/media/pexels-weight-lifting-1284616_1920.jpg') }}" class="d-block w-100 rounded-5" alt="..."></div>
-        <div class="carousel-item"><img src="{{ url_for('static', path='/media/stevepb-physiotherapy-595529_1920.jpg') }}" class="d-block w-100 rounded-5" alt="..."></div> -->
+<div id="notice">
+    <div id="carouselExampleContent" class="carousel slide sriracha-regular">
+    <div class="carousel-inner rounded-5" style="color: #fffefe;">
+        <div class="carousel-item active">
+        <div class="d-flex flex-column justify-content-center bg-subtle-primary p-9 bg-1 rounded-5" style="min-height: 100vh; background-image: url('{{ url_for('static', path='/media/janeb13-fitness-room-1180062_1920.jpg') }}');">
+            <h3>Group Sessions Avalible now</h3>
+            <p class="mb-3">Get into shape and socialse at the same time with our group sessions. Come by yourself or bring a friend.</p>
+            <div><a class="btn-solid theme-primary" href="#">Get started</a></div>
+        </div>
+        </div>
+        <div class="carousel-item">
+        <div class="d-flex flex-column justify-content-center text-center bg-subtle-success p-9 bg-2 rounded-5" style="min-height: 100vh; background-image: url('{{ url_for('static', path='/media/5132824-man-2264825_1920.jpg') }}');">
+            <h3>Personal Trianing Session At Afroadable Prices</h3>
+            <p class="mb-3">Need a pep talk or some guidance? With our perosnal trainer sessions you will recive 1 on 1 instruction from experts.</p>
+            <div><a class="btn-solid theme-success" href="#">Learn more</a></div>
+        </div>
+        </div>
+        <div class="carousel-item">
+        <div class="d-flex flex-column justify-content-center text-end bg-subtle-warning p-9 bg-3 rounded-5" style="min-height: 100vh; background-image: url('{{ url_for('static', path='/media/u_43zoe6thn4-seniors-10502981_1920.jpg') }}');">
+            <h3 style="font-size: 4vw;">Physio Therapy</h3>
+            <p class="mb-3" style="font-size: 1.5vw;">Weather your on doctors recomendation or your back hurts,<br />we have sessions to get your body back to 100.</p>
+            <div><a class="btn-solid theme-inverse" href="#">See sessions</a></div>
+        </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-center gap-2">
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
+        <span class="carousel-icon-prev" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="btn-icon btn-sm" type="button" data-bs-target="#carouselExampleContent" data-bs-slide="next" style="--bs-carousel-control-icon-width: 1rem;">
+        <span class="carousel-icon-next" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+        </button>
     </div>
     </div>
 </div>
