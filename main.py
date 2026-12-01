@@ -123,6 +123,16 @@ def look_for_user(email: str, password: str) -> str:
                     return "wrongpassword"
     return "notfound"
 
+def authenticate_user(email: str, password: str) -> Users | None:
+    with Session(engine) as session:
+        statement = select(Users).where(Users.email == email)
+        results = session.exec(statement)
+        if results:
+            for user in results:
+                if password == user.password:
+                    return user
+    return None
+
 def get_user_by_id(id: int) -> Users | None:
     with Session(engine) as session:
         statement = select(Users).where(Users.id == id)
@@ -181,30 +191,30 @@ templates = Jinja2Templates(directory="templates")
 async def main(request: Request):
     return templates.TemplateResponse(request=request, name="index.html", context={"posts": posts})
 
-# @app.post("/token")
-# async def login_for_access_token(
-#     form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
-# ) -> Token:
-#     user = authenticate_user(fake_users_db, form_data.username, form_data.password)
-#     if not user:
-#         raise HTTPException(
-#             status_code=status.HTTP_401_UNAUTHORIZED,
-#             detail="Incorrect username or password",
-#             headers={"WWW-Authenticate": "Bearer"},
-#         )
-#     minutes = os.getenv('ACCESS_TOKEN_EXPIRE_MINUTES')
-#     try:
-#         if minutes:
-#             minutes = float(minutes)
-#         else:
-#             minutes = 0
-#     except:
-#         minutes = 0
-#     access_token_expires = timedelta(minutes=minutes)
-#     access_token = create_access_token(
-#         data={"sub": user.username}, expires_delta=access_token_expires
-#     )
-#     return Token(access_token=access_token, token_type="bearer")
+@app.post("/token")
+async def login_for_access_token(
+    form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
+) -> Token:
+    user = authenticate_user(form_data.username, form_data.password)
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect username or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    minutes = os.getenv('ACCESS_TOKEN_EXPIRE_MINUTES')
+    try:
+        if minutes:
+            minutes = float(minutes)
+        else:
+            minutes = 0
+    except:
+        minutes = 0
+    access_token_expires = timedelta(minutes=minutes)
+    access_token = create_access_token(
+        data={"sub": user.name}, expires_delta=access_token_expires
+    )
+    return Token(access_token=access_token, token_type="bearer")
 
 @app.get("/login", response_class=HTMLResponse)
 async def login(request: Request):
@@ -221,6 +231,7 @@ async def login_post(request: Request, email: Annotated[str, Form()], password: 
         return templates.TemplateResponse(request=request, name="index.html")
     else:
         return templates.TemplateResponse(request=request, name="login.html")
+    
 
 @app.get("/signup", response_class=HTMLResponse)
 async def signup(request: Request):
@@ -249,6 +260,18 @@ async def signup_post(request: Request, name: Annotated[str, Form()], email: Ann
     else:
         return templates.TemplateResponse(request=request, name="signup.html")
 
-@app.get("/pricing", response_class=HTMLResponse)
-async def pricing(request: Request):
-    return templates.TemplateResponse(request=request, name="pricing.html")
+@app.get("/sessions", response_class=HTMLResponse)
+async def sessions(request: Request):
+    return templates.TemplateResponse(request=request, name="sessions.html")
+
+@app.get("/tracker", response_class=HTMLResponse)
+async def tracker(request: Request):
+    return templates.TemplateResponse(request=request, name="tracker.html")
+
+@app.get("/posts", response_class=HTMLResponse)
+async def postsPage(request: Request):
+    return templates.TemplateResponse(request=request, name="posts.html", context={"posts": posts})
+
+@app.get("/community", response_class=HTMLResponse)
+async def community(request: Request):
+    return templates.TemplateResponse(request=request, name="community.html")
